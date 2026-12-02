@@ -72,8 +72,8 @@ div.profile{
   margin: 25px 15px 15px 0;
 }
 
-// Fixed-width cards so a long name wraps instead of widening its card and
-// pushing the row to three; flex keeps rows aligned when a name takes two lines.
+// Fixed-width cards so a long name cannot widen its card and push the row
+// to three.
 .people{
   display: flex;
   flex-wrap: wrap;
@@ -89,6 +89,14 @@ div.profile{
   @include media-query($on-palm) {
     width: calc(100% - (#{$spacing-unit} / 2));
   }
+}
+
+// Keep names on one line; a name wider than the card spills evenly into the
+// gutters on both sides (flex centering, unlike text-align, centers overflow).
+.people .name{
+  display: flex;
+  justify-content: center;
+  white-space: nowrap;
 }
 
 .people .profile-photo{
