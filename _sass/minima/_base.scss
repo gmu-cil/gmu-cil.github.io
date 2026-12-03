@@ -265,8 +265,8 @@ div.profile{
   margin-right: 4px;
 }
 
-// People cards: the whole name + badge is one link, so the hit area is the
-// name rather than the 20px badge alone.
+// People cards: the title line + badge is one link, so the hit area is the
+// whole title rather than the 20px badge alone.
 .profile-link,
 .profile-link:visited {
   color: inherit;
@@ -291,8 +291,8 @@ div.profile{
 }
 
 .profile-home-badge {
-  margin-left: 6px;
-  vertical-align: 1px;
+  margin-left: 5px;
+  vertical-align: -2px;
 }
 
 .alumni-grad-badge svg,
