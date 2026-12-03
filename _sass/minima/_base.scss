@@ -243,7 +243,8 @@ div.profile{
 .alumni-grad-badge,
 .alumni-grad-badge:visited,
 .alumni-home-link,
-.alumni-home-link:visited {
+.alumni-home-link:visited,
+.profile-home-badge {
   display: inline-block;
   background: $brand-color;
   color: $background-color;
@@ -264,8 +265,39 @@ div.profile{
   margin-right: 4px;
 }
 
+// People cards: the whole name + badge is one link, so the hit area is the
+// name rather than the 20px badge alone.
+.profile-link,
+.profile-link:visited {
+  color: inherit;
+}
+
+.profile-link:hover,
+.profile-link:focus-visible {
+  color: $brand-color-emph;
+  text-decoration: underline;
+
+  .profile-home-badge {
+    background: $brand-color-emph;
+  }
+}
+
+.profile-link:focus-visible,
+.alumni-grad-badge:focus-visible,
+.alumni-home-link:focus-visible {
+  outline: 2px solid $brand-color-emph;
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+.profile-home-badge {
+  margin-left: 6px;
+  vertical-align: 1px;
+}
+
 .alumni-grad-badge svg,
-.alumni-home-link svg {
+.alumni-home-link svg,
+.profile-home-badge svg {
   width: 14px;
   height: 14px;
   display: block;
