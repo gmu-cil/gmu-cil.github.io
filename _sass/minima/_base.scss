@@ -244,7 +244,8 @@ div.profile{
 .alumni-grad-badge:visited,
 .alumni-home-link,
 .alumni-home-link:visited,
-.profile-home-badge {
+.profile-home-link,
+.profile-home-link:visited {
   display: inline-block;
   background: $brand-color;
   color: $background-color;
@@ -256,7 +257,9 @@ div.profile{
 }
 
 .alumni-grad-badge:hover,
-.alumni-home-link:hover {
+.alumni-home-link:hover,
+.profile-home-link:hover,
+.profile-home-link:focus-visible {
   background: $brand-color-emph;
   color: $background-color;
 }
@@ -265,24 +268,7 @@ div.profile{
   margin-right: 4px;
 }
 
-// People cards: the title line + badge is one link, so the hit area is the
-// whole title rather than the 20px badge alone.
-.profile-link,
-.profile-link:visited {
-  color: inherit;
-}
-
-.profile-link:hover,
-.profile-link:focus-visible {
-  color: $brand-color-emph;
-  text-decoration: underline;
-
-  .profile-home-badge {
-    background: $brand-color-emph;
-  }
-}
-
-.profile-link:focus-visible,
+.profile-home-link:focus-visible,
 .alumni-grad-badge:focus-visible,
 .alumni-home-link:focus-visible {
   outline: 2px solid $brand-color-emph;
@@ -290,14 +276,34 @@ div.profile{
   border-radius: 4px;
 }
 
-.profile-home-badge {
-  margin-left: 5px;
-  vertical-align: -2px;
+// People cards: icon-only link after the title. Flex centers the badge on
+// the title's line box instead of relying on a baseline nudge. The negative
+// right margin (badge width + gap) keeps the title text itself centered under
+// the photo, like the titles on cards without a badge. The ::after pads the
+// hit area to 24px+ without enlarging the visible badge.
+.people .profile-title {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 6px;
+}
+
+.profile-home-link {
+  position: relative;
+  margin-left: 0;
+  margin-right: -26px;
+  vertical-align: middle;
+
+  &::after {
+    content: "";
+    position: absolute;
+    inset: -4px;
+  }
 }
 
 .alumni-grad-badge svg,
 .alumni-home-link svg,
-.profile-home-badge svg {
+.profile-home-link svg {
   width: 14px;
   height: 14px;
   display: block;

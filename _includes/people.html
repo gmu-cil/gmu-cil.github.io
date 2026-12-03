@@ -27,10 +27,9 @@
 
           <div class="profile-text">
             <div class="profile-title">
-            {% if person.website %}
-              <a class="profile-link" href="{{ person.website }}" target="_blank" rel="noopener" aria-label="{{ person.title }}, {{ person.name }}'s personal website (opens in new tab)">{{ person.title }}<span class="profile-home-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg></span></a>
-            {% else %}
             {{ person.title }}
+            {% if person.website %}
+              <a class="profile-home-link" href="{{ person.website }}" target="_blank" rel="noopener" title="Website" aria-label="{{ person.name }}'s personal website (opens in new tab)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg></a>
             {% endif %}
             </div>
           </div>
